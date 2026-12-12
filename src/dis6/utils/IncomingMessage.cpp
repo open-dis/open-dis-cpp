@@ -25,7 +25,7 @@ IncomingMessage::~IncomingMessage()
 
 void IncomingMessage::Process(const char* buf, unsigned int size, Endian e)
 {
-   if( size < 1 )
+   if( size < PDU_TYPE_POSITION + 1 )   // need the type byte at index 2
    {
       return;
    }
