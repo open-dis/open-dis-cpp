@@ -39,7 +39,15 @@ PduFactory::~PduFactory(void)
 
 Pdu * PduFactory::createPdu(const char* data)
 {
-	int dataLength = 1500; // MTU, might fail for some very large PDUs
+	// Legacy, deprecated: no length available, so this still assumes MTU.
+	// Prefer createPdu(data, length) or IncomingMessage::Process.
+	return createPdu(data, 1500);
+}
+
+Pdu * PduFactory::createPdu(const char* data, unsigned int length)
+{
+	if (length < 3) return NULL;            // need at least up to the type byte
+	unsigned int dataLength = length;
 	int pduType = data[2];
 
 	//std::cout << "Decoding PDU of type " << (int)pduType << std::endl;

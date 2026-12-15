@@ -25,5 +25,7 @@ public:
 	 * for failures or unrecognized PDU types.
 	 */
 	Pdu* createPdu(const char * data);
+	/// Safe overload: caller supplies the real datagram length.
+	Pdu* createPdu(const char * data, unsigned int length);
 };
 }
