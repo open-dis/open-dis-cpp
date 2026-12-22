@@ -1,15 +1,29 @@
 # Create list of all headers
 set(utils_hdr
+  Conversion.h
   DataStream.h
   Endian.h
-  ConversionUtils.h
+  IBufferProcessor.h
+  IncomingMessage.h
+  IPacketProcessor.h
+  IPduBank.h
+  Masks.h
+  PacketFactory.h
+  PDUBank.h
+  PduFactory.h
   PDUType.h
+  StreamUtils.h
 )
 
 # Create list of all source files
 set(utils_src
+  Conversion.cpp
   DataStream.cpp
-  ConversionUtils.cpp
+  IncomingMessage.cpp
+  PacketFactory.cpp
+  PDUBank.cpp
+  PduFactory.cpp
+  StreamUtils.cpp
 )
 
 # CMake < 3.16 requires target_sources to be specified as

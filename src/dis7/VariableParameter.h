@@ -2,10 +2,18 @@
 
 #include <dis7/utils/DataStream.h>
 #include <dis7/opendis7_export.h>
-
+#include <dis7/ArticulationParameter.h>
 
 namespace DIS
 {
+     enum VariableParameterRecordType
+     {
+          ARTICULATION_PARAMETER = 0, 
+          ATTACHED_PART_PARAMETER = 1, 
+          SEPARATION_PARAMETER = 2,
+          ENTITY_TYPE_PARAMETER = 3,
+          ENTITY_ASSOCIATION_PARAMETER = 4
+     };
 // specification of additional information associated with an entity or detonation, not otherwise accounted for in a PDU 6.2.93.1
 
 // Copyright (c) 2007-2009, MOVES Institute, Naval Postgraduate School. All rights reserved. 
@@ -18,22 +26,17 @@ protected:
   /** the identification of the Variable Parameter record. Enumeration from EBV */
   unsigned char _recordType; 
 
-  /** Variable parameter data fields. Two doubles minus one byte */
-  double _variableParameterFields1; 
-
-  /** Variable parameter data fields.  */
-  unsigned int _variableParameterFields2; 
-
-  /** Variable parameter data fields.  */
-  unsigned short _variableParameterFields3; 
-
-  /** Variable parameter data fields.  */
-  unsigned char _variableParameterFields4; 
-
+  /** A number of variable records are supported. This holds the specific information. */
+  // add support for AttachedPart, EntityAssociation, EntityType, and Seperation VPs
+  union
+  {
+     ArticulationParameter _articulationParameter;
+  };
 
  public:
     VariableParameter();
     virtual ~VariableParameter();
+    VariableParameter(const VariableParameter& other);
 
     virtual void marshal(DataStream& dataStream) const;
     virtual void unmarshal(DataStream& dataStream);
@@ -41,22 +44,13 @@ protected:
     unsigned char getRecordType() const; 
     void setRecordType(unsigned char pX); 
 
-    double getVariableParameterFields1() const; 
-    void setVariableParameterFields1(double pX); 
+    void setArticulationParameter(ArticulationParameter pX);
+    ArticulationParameter getArticulationParameter() const; 
 
-    unsigned int getVariableParameterFields2() const; 
-    void setVariableParameterFields2(unsigned int pX); 
+    virtual int getMarshalledSize() const;
 
-    unsigned short getVariableParameterFields3() const; 
-    void setVariableParameterFields3(unsigned short pX); 
-
-    unsigned char getVariableParameterFields4() const; 
-    void setVariableParameterFields4(unsigned char pX); 
-
-
-virtual int getMarshalledSize() const;
-
-     bool operator  ==(const VariableParameter& rhs) const;
+    bool operator ==(const VariableParameter& rhs) const;
+    void operator =(const VariableParameter& rhs);
 };
 }
 

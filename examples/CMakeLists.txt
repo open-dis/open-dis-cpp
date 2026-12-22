@@ -16,40 +16,76 @@ endif()
 find_package(SDL2 REQUIRED)
 find_package(SDL2_net REQUIRED)
 
-# create list of ExampleSender source files
-set(examplesender_src
-  main.cpp
+# create list of ExampleDIS6Sender source files
+set(exampledis6sender_src
+  dis6/main.cpp
   Connection.cpp
-  Utils.cpp
+  dis6/Utils.cpp
   Timer.cpp
 )
 
-# Define ExampleSender Executable
-add_executable(ExampleSender ${examplesender_src})
+# Define ExampleDIS6Sender Executable
+add_executable(ExampleDIS6Sender ${exampledis6sender_src})
 
-# Link OpenDIS into ExampleSender
-target_link_libraries(ExampleSender PRIVATE OpenDIS6 SDL2::Main SDL2::Net)
+# Link OpenDIS into ExampleDIS6Sender
+target_link_libraries(ExampleDIS6Sender PRIVATE OpenDIS6 SDL2::Main SDL2::Net)
 
-# create list of ExampleReceiver source files
-set(examplereceiver_src
-  main_receive.cpp
+# create list of ExampleDIS6Receiver source files
+set(exampledis6receiver_src
+  dis6/main_receive.cpp
   Connection.cpp
-  Utils.cpp
+  dis6/Utils.cpp
   Timer.cpp
-  EntityStatePduProcessor.cpp
+  dis6/EntityStatePduProcessor.cpp
 )
 
-# Define ExampleReceiver Executable
-add_executable(ExampleReceiver ${examplereceiver_src})
+# Define ExampleDIS6Receiver Executable
+add_executable(ExampleDIS6Receiver ${exampledis6receiver_src})
 
-# Link OpenDIS into ExampleReceiver
-target_link_libraries(ExampleReceiver PRIVATE OpenDIS6 SDL2::Main SDL2::Net)
+# Link OpenDIS into ExampleDIS6Receiver
+target_link_libraries(ExampleDIS6Receiver PRIVATE OpenDIS6 SDL2::Main SDL2::Net)
+
+# Require the OpenDIS7 target
+if(NOT TARGET OpenDIS7)
+  find_package(OpenDIS REQUIRED)
+endif()
+
+# create list of ExampleDIS7Sender source files
+set(exampledis7sender_src
+  dis7/main.cpp
+  Connection.cpp
+  dis7/Utils.cpp
+  Timer.cpp
+)
+
+# Define ExampleDIS7Sender Executable
+add_executable(ExampleDIS7Sender ${exampledis7sender_src})
+
+# Link OpenDIS into ExampleDIS7Sender
+target_link_libraries(ExampleDIS7Sender PRIVATE OpenDIS7 SDL2::Main SDL2::Net)
+
+# create list of ExampleDIS7Receiver source files
+set(exampledis7receiver_src
+  dis7/main_receive.cpp
+  Connection.cpp
+  dis7/Utils.cpp
+  Timer.cpp
+  dis7/EntityStatePduProcessor.cpp
+)
+
+# Define ExampleDIS7Receiver Executable
+add_executable(ExampleDIS7Receiver ${exampledis7receiver_src})
+
+# Link OpenDIS into ExampleDIS7Receiver
+target_link_libraries(ExampleDIS7Receiver PRIVATE OpenDIS7 SDL2::Main SDL2::Net)
 
 # if Windows add M_PI definition
 # - issues occurred during testing in Visual Studio
 if (WIN32)
-  target_compile_definitions(ExampleSender PRIVATE M_PI=3.14159265358979323846)
-  target_compile_definitions(ExampleReceiver PRIVATE M_PI=3.14159265358979323846)
+  target_compile_definitions(ExampleDIS6Sender PRIVATE M_PI=3.14159265358979323846)
+  target_compile_definitions(ExampleDIS6Receiver PRIVATE M_PI=3.14159265358979323846)
+  target_compile_definitions(ExampleDIS7Sender PRIVATE M_PI=3.14159265358979323846)
+  target_compile_definitions(ExampleDIS7Receiver PRIVATE M_PI=3.14159265358979323846)
 endif (WIN32)
 
-install(TARGETS ExampleSender ExampleReceiver DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS ExampleDIS6Sender ExampleDIS6Receiver ExampleDIS7Sender ExampleDIS7Receiver DESTINATION ${CMAKE_INSTALL_BINDIR})

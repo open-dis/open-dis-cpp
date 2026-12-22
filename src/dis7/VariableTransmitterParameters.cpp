@@ -37,14 +37,34 @@ void VariableTransmitterParameters::marshal(DataStream& dataStream) const
 {
     dataStream << _recordType;
     dataStream << _recordLength;
+    for (size_t idx = 0; idx < _remainingData.size(); idx++)
+    {
+        dataStream << _remainingData[idx]; 
+    }
 }
 
 void VariableTransmitterParameters::unmarshal(DataStream& dataStream)
 {
     dataStream >> _recordType;
     dataStream >> _recordLength;
+    int remainingLength = _recordLength - 6; 
+    for (uint16_t i = 0; i < remainingLength / 8; i++)
+    {
+        uint8_t temp; 
+        dataStream >> temp; 
+        _remainingData.push_back(temp); 
+    }
 }
 
+std::vector<uint8_t> VariableTransmitterParameters::getRemainingData() const 
+{
+    return _remainingData; 
+}
+
+void VariableTransmitterParameters::setRemainingData(std::vector<uint8_t> pX)
+{
+    _remainingData = pX; 
+}
 
 bool VariableTransmitterParameters::operator ==(const VariableTransmitterParameters& rhs) const
  {
