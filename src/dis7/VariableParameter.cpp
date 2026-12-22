@@ -44,19 +44,19 @@ ArticulationParameter VariableParameter::getArticulationParameter() const
 void VariableParameter::marshal(DataStream& dataStream) const
 {
     dataStream << _recordType;
-    //dataStream << _variableParameterFields1;
-    //dataStream << _variableParameterFields2;
-    //dataStream << _variableParameterFields3;
-    //dataStream << _variableParameterFields4;
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter.marshal(dataStream); 
+    }
 }
 
 void VariableParameter::unmarshal(DataStream& dataStream)
 {
     dataStream >> _recordType;
-    //dataStream >> _variableParameterFields1;
-    //dataStream >> _variableParameterFields2;
-    //dataStream >> _variableParameterFields3;
-    //dataStream >> _variableParameterFields4;
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter.unmarshal(dataStream); 
+    }
 }
 
 
