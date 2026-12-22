@@ -1,8 +1,8 @@
 
 // specific for the example
-#include "Connection.h"
+#include "../Connection.h"
 #include "Utils.h"
-#include "Timer.h"
+#include "../Timer.h"
 
 // the DIS library usage
 #include <dis6/EntityStatePdu.h>

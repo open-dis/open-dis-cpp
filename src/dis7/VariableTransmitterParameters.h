@@ -2,6 +2,7 @@
 
 #include <dis7/utils/DataStream.h>
 #include <dis7/opendis7_export.h>
+#include <vector>
 
 
 namespace DIS
@@ -21,6 +22,8 @@ protected:
   /** Length, in bytes */
   unsigned int _recordLength; 
 
+  /** Placeholder for the rest of the variable transmitter types */
+  std::vector<uint8_t> _remainingData; 
 
  public:
     VariableTransmitterParameters();
@@ -34,6 +37,9 @@ protected:
 
     unsigned int getRecordLength() const; 
     void setRecordLength(unsigned int pX); 
+
+    std::vector<uint8_t> getRemainingData() const; 
+    void setRemainingData(std::vector<uint8_t> pX); 
 
 
 virtual int getMarshalledSize() const;

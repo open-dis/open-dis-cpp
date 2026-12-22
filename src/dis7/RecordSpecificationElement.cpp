@@ -37,6 +37,16 @@ void RecordSpecificationElement::setRecordSetSerialNumber(unsigned int pX)
     _recordSetSerialNumber = pX;
 }
 
+unsigned int RecordSpecificationElement::getPadding() const
+{
+    return _padding; 
+}
+
+void RecordSpecificationElement::setPadding(unsigned int pX)
+{
+    _padding = pX; 
+}
+
 unsigned short RecordSpecificationElement::getRecordLength() const
 {
     return _recordLength;

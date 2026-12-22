@@ -6,7 +6,7 @@
 
 namespace DIS
 {
-// Synthetic record, made up from section 6.2.72. This is used to acheive a repeating variable list element.
+// Synthetic record, made up from section 6.2.73. This is used to acheive a repeating variable list element.
 
 // Copyright (c) 2007-2009, MOVES Institute, Naval Postgraduate School. All rights reserved. 
 //
@@ -20,6 +20,9 @@ protected:
 
   /** the serial number of the first record in the block of records */
   unsigned int _recordSetSerialNumber; 
+
+  /** 32 bit padding */
+  unsigned int _padding; 
 
   /**  the length, in bits, of the record. Note, bits, not bytes. */
   unsigned short _recordLength; 
@@ -46,6 +49,9 @@ protected:
 
     unsigned int getRecordSetSerialNumber() const; 
     void setRecordSetSerialNumber(unsigned int pX); 
+
+    unsigned int getPadding() const; 
+    void setPadding(unsigned int pX); 
 
     unsigned short getRecordLength() const; 
     void setRecordLength(unsigned short pX); 

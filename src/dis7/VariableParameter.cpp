@@ -4,16 +4,21 @@ using namespace DIS;
 
 
 VariableParameter::VariableParameter():
-   _recordType(0), 
-   _variableParameterFields1(0.0), 
-   _variableParameterFields2(0), 
-   _variableParameterFields3(0), 
-   _variableParameterFields4(0)
+   _recordType(0)
 {
 }
 
 VariableParameter::~VariableParameter()
 {
+}
+
+VariableParameter::VariableParameter(const VariableParameter& other)
+{
+    _recordType = other._recordType; 
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter = other._articulationParameter; 
+    } 
 }
 
 unsigned char VariableParameter::getRecordType() const
@@ -26,88 +31,63 @@ void VariableParameter::setRecordType(unsigned char pX)
     _recordType = pX;
 }
 
-double VariableParameter::getVariableParameterFields1() const
+void VariableParameter::setArticulationParameter(ArticulationParameter pX)
 {
-    return _variableParameterFields1;
+    _articulationParameter = pX; 
 }
 
-void VariableParameter::setVariableParameterFields1(double pX)
+ArticulationParameter VariableParameter::getArticulationParameter() const
 {
-    _variableParameterFields1 = pX;
-}
-
-unsigned int VariableParameter::getVariableParameterFields2() const
-{
-    return _variableParameterFields2;
-}
-
-void VariableParameter::setVariableParameterFields2(unsigned int pX)
-{
-    _variableParameterFields2 = pX;
-}
-
-unsigned short VariableParameter::getVariableParameterFields3() const
-{
-    return _variableParameterFields3;
-}
-
-void VariableParameter::setVariableParameterFields3(unsigned short pX)
-{
-    _variableParameterFields3 = pX;
-}
-
-unsigned char VariableParameter::getVariableParameterFields4() const
-{
-    return _variableParameterFields4;
-}
-
-void VariableParameter::setVariableParameterFields4(unsigned char pX)
-{
-    _variableParameterFields4 = pX;
+    return _articulationParameter;
 }
 
 void VariableParameter::marshal(DataStream& dataStream) const
 {
     dataStream << _recordType;
-    dataStream << _variableParameterFields1;
-    dataStream << _variableParameterFields2;
-    dataStream << _variableParameterFields3;
-    dataStream << _variableParameterFields4;
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter.marshal(dataStream); 
+    }
 }
 
 void VariableParameter::unmarshal(DataStream& dataStream)
 {
     dataStream >> _recordType;
-    dataStream >> _variableParameterFields1;
-    dataStream >> _variableParameterFields2;
-    dataStream >> _variableParameterFields3;
-    dataStream >> _variableParameterFields4;
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter.unmarshal(dataStream); 
+    }
 }
 
 
 bool VariableParameter::operator ==(const VariableParameter& rhs) const
- {
+{
      bool ivarsEqual = true;
 
      if( ! (_recordType == rhs._recordType) ) ivarsEqual = false;
-     if( ! (_variableParameterFields1 == rhs._variableParameterFields1) ) ivarsEqual = false;
-     if( ! (_variableParameterFields2 == rhs._variableParameterFields2) ) ivarsEqual = false;
-     if( ! (_variableParameterFields3 == rhs._variableParameterFields3) ) ivarsEqual = false;
-     if( ! (_variableParameterFields4 == rhs._variableParameterFields4) ) ivarsEqual = false;
+     if (_recordType == ARTICULATION_PARAMETER)
+     {
+        if( ! (_articulationParameter == rhs._articulationParameter) ) ivarsEqual = false;
+     }
 
     return ivarsEqual;
- }
+}
+
+void VariableParameter::operator =(const VariableParameter& rhs)
+{
+    _recordType = rhs._recordType; 
+    if (_recordType == ARTICULATION_PARAMETER)
+    {
+        _articulationParameter = rhs._articulationParameter; 
+    }
+}
 
 int VariableParameter::getMarshalledSize() const
 {
-   int marshalSize = 0;
-
-   marshalSize = marshalSize + 1;  // _recordType
-   marshalSize = marshalSize + 8;  // _variableParameterFields1
-   marshalSize = marshalSize + 4;  // _variableParameterFields2
-   marshalSize = marshalSize + 2;  // _variableParameterFields3
-   marshalSize = marshalSize + 1;  // _variableParameterFields4
-    return marshalSize;
+    int marshalSize = 0; 
+    marshalSize = marshalSize + 1;  // _recordType
+    marshalSize = marshalSize + 15; // Selected VP length
+   return marshalSize; 
 }
 
 // Copyright (c) 1995-2009 held by the author(s).  All rights reserved.

@@ -9,13 +9,16 @@ set(dis7_hdr
   ActionRequestReliablePdu.h
   ActionResponsePdu.h
   ActionResponseReliablePdu.h
+  AggregateID.h
   AggregateIdentifier.h
   AggregateMarking.h
+  AggregateStatePdu.h
   AggregateType.h
   AngleDeception.h
   AngularVelocityVector.h
   AntennaLocation.h
   ArealObjectStatePdu.h
+  ArticulationParameter.h
   ArticulatedParts.h
   Association.h
   AttachedParts.h
@@ -90,10 +93,12 @@ set(dis7_hdr
   IFFFundamentalParameterData.h
   IFFPdu.h
   IntercomCommunicationsParameters.h
+  IntercomControlPdu.h
   IntercomIdentifier.h
   IntercomSignalPdu.h
   IOCommunicationsNode.h
   IOEffect.h
+  IsGroupOfPdu.h
   IsPartOfPdu.h
   JammingTechnique.h
   LaunchedMunitionRecord.h
@@ -138,6 +143,7 @@ set(dis7_hdr
   RemoveEntityReliablePdu.h
   RepairCompletePdu.h
   RepairResponsePdu.h
+  ResupplyCancelPdu.h
   ResupplyOfferPdu.h
   ResupplyReceivedPdu.h
   SecondaryOperationalData.h
@@ -147,6 +153,7 @@ set(dis7_hdr
   ServiceRequestPdu.h
   SetDataPdu.h
   SetDataReliablePdu.h
+  SignalPdu.h
   SimulationAddress.h
   SimulationIdentifier.h
   SimulationManagementFamilyPdu.h
@@ -164,6 +171,8 @@ set(dis7_hdr
   SystemIdentifier.h
   TotalRecordSets.h
   TrackJamData.h
+  TransferOwnershipPdu.h
+  TransmitterPdu.h
   TwoByteChunk.h
   UAFundamentalParameter.h
   UaPdu.h
@@ -188,13 +197,16 @@ set(dis7_src
   ActionRequestReliablePdu.cpp
   ActionResponsePdu.cpp
   ActionResponseReliablePdu.cpp
+  AggregateID.cpp
   AggregateIdentifier.cpp
   AggregateMarking.cpp
+  AggregateStatePdu.cpp
   AggregateType.cpp
   AngleDeception.cpp
   AngularVelocityVector.cpp
   AntennaLocation.cpp
   ArealObjectStatePdu.cpp
+  ArticulationParameter.cpp
   ArticulatedParts.cpp
   Association.cpp
   AttachedParts.cpp
@@ -269,10 +281,12 @@ set(dis7_src
   IFFFundamentalParameterData.cpp
   IFFPdu.cpp
   IntercomCommunicationsParameters.cpp
+  IntercomControlPdu.cpp
   IntercomIdentifier.cpp
   IntercomSignalPdu.cpp
   IOCommunicationsNode.cpp
   IOEffect.cpp
+  IsGroupOfPdu.cpp
   IsPartOfPdu.cpp
   JammingTechnique.cpp
   LaunchedMunitionRecord.cpp
@@ -317,6 +331,7 @@ set(dis7_src
   RemoveEntityReliablePdu.cpp
   RepairCompletePdu.cpp
   RepairResponsePdu.cpp
+  ResupplyCancelPdu.cpp
   ResupplyOfferPdu.cpp
   ResupplyReceivedPdu.cpp
   SecondaryOperationalData.cpp
@@ -326,6 +341,7 @@ set(dis7_src
   ServiceRequestPdu.cpp
   SetDataPdu.cpp
   SetDataReliablePdu.cpp
+  SignalPdu.cpp
   SimulationAddress.cpp
   SimulationIdentifier.cpp
   SimulationManagementFamilyPdu.cpp
@@ -343,6 +359,8 @@ set(dis7_src
   SystemIdentifier.cpp
   TotalRecordSets.cpp
   TrackJamData.cpp
+  TransferOwnershipPdu.cpp
+  TransmitterPdu.cpp
   TwoByteChunk.cpp
   UAFundamentalParameter.cpp
   UaPdu.cpp
