@@ -6,7 +6,7 @@ using namespace DIS;
 AggregateID::AggregateID():
    _site(0), 
    _application(0), 
-   _aggregateID(0)
+   _aggregateNumber(0)
 {
 }
 
@@ -34,28 +34,28 @@ void AggregateID::setApplication(unsigned short pX)
     _application = pX;
 }
 
-unsigned short AggregateID::getAggregateID() const
+unsigned short AggregateID::getAggregateNumber() const
 {
-    return _aggregateID;
+    return _aggregateNumber;
 }
 
-void AggregateID::setAggregateID(unsigned short pX)
+void AggregateID::setAggregateNumber(unsigned short pX)
 {
-    _aggregateID = pX;
+    _aggregateNumber = pX;
 }
 
 void AggregateID::marshal(DataStream& dataStream) const
 {
     dataStream << _site;
     dataStream << _application;
-    dataStream << _aggregateID;
+    dataStream << _aggregateNumber;
 }
 
 void AggregateID::unmarshal(DataStream& dataStream)
 {
     dataStream >> _site;
     dataStream >> _application;
-    dataStream >> _aggregateID;
+    dataStream >> _aggregateNumber;
 }
 
 
@@ -65,7 +65,7 @@ bool AggregateID::operator ==(const AggregateID& rhs) const
 
      if( ! (_site == rhs._site) ) ivarsEqual = false;
      if( ! (_application == rhs._application) ) ivarsEqual = false;
-     if( ! (_aggregateID == rhs._aggregateID) ) ivarsEqual = false;
+     if( ! (_aggregateNumber == rhs._aggregateNumber) ) ivarsEqual = false;
 
     return ivarsEqual;
  }
@@ -76,7 +76,7 @@ int AggregateID::getMarshalledSize() const
 
    marshalSize = marshalSize + 2;  // _site
    marshalSize = marshalSize + 2;  // _application
-   marshalSize = marshalSize + 2;  // _aggregateID
+   marshalSize = marshalSize + 2;  // _aggregateNumber
     return marshalSize;
 }
 

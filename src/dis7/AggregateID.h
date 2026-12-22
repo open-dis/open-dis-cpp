@@ -22,7 +22,7 @@ protected:
   unsigned short _application; 
 
   /** the aggregate ID */
-  unsigned short _aggregateID; 
+  unsigned short _aggregateNumber; 
 
 
  public:
@@ -38,8 +38,8 @@ protected:
     unsigned short getApplication() const; 
     void setApplication(unsigned short pX); 
 
-    unsigned short getAggregateID() const; 
-    void setAggregateID(unsigned short pX); 
+    unsigned short getAggregateNumber() const; 
+    void setAggregateNumber(unsigned short pX); 
 
 
 virtual int getMarshalledSize() const;
