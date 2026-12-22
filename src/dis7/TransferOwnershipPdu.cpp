@@ -100,17 +100,17 @@ unsigned char TransferOwnershipPdu::getNumberOfRecordSets() const
    return _recordSets.size();
 }
 
-std::vector<RecordSet>& TransferOwnershipPdu::getRecordSets() 
+std::vector<RecordSpecificationElement>& TransferOwnershipPdu::getRecordSets() 
 {
     return _recordSets;
 }
 
-const std::vector<RecordSet>& TransferOwnershipPdu::getRecordSets() const
+const std::vector<RecordSpecificationElement>& TransferOwnershipPdu::getRecordSets() const
 {
     return _recordSets;
 }
 
-void TransferOwnershipPdu::setRecordSets(const std::vector<RecordSet>& pX)
+void TransferOwnershipPdu::setRecordSets(const std::vector<RecordSpecificationElement>& pX)
 {
      _recordSets = pX;
 }
@@ -128,7 +128,7 @@ void TransferOwnershipPdu::marshal(DataStream& dataStream) const
 
      for(size_t idx = 0; idx < _recordSets.size(); idx++)
      {
-        RecordSet x = _recordSets[idx];
+        RecordSpecificationElement x = _recordSets[idx];
         x.marshal(dataStream);
      }
 
@@ -148,7 +148,7 @@ void TransferOwnershipPdu::unmarshal(DataStream& dataStream)
      _recordSets.clear();
      for(size_t idx = 0; idx < _numberOfRecordSets; idx++)
      {
-        RecordSet x;
+        RecordSpecificationElement x;
         x.unmarshal(dataStream);
         _recordSets.push_back(x);
      }
@@ -192,7 +192,7 @@ int TransferOwnershipPdu::getMarshalledSize() const
 
    for(unsigned long long idx=0; idx < _recordSets.size(); idx++)
    {
-        RecordSet listElement = _recordSets[idx];
+        RecordSpecificationElement listElement = _recordSets[idx];
         marshalSize = marshalSize + listElement.getMarshalledSize();
     }
 

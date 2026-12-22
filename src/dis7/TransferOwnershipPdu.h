@@ -3,7 +3,7 @@
 #include <dis7/EntityID.h>
 #include <dis7/EntityID.h>
 #include <dis7/EntityID.h>
-#include <dis7/RecordSet.h>
+#include <dis7/RecordSpecificationElement.h>
 #include <vector>
 #include <dis7/EntityManagementFamilyPdu.h>
 #include <dis7/utils/DataStream.h>
@@ -12,7 +12,7 @@
 
 namespace DIS
 {
-// Section 5.3.9.3 Information initiating the dyanic allocation and control of simulation entities         between two simulation applications. Requires manual cleanup. The padding between record sets is variable. UNFINISHED
+// Section 7.8.4 Information initiating the dyanic allocation and control of simulation entities         between two simulation applications. Requires manual cleanup. The padding between record sets is variable. UNFINISHED
 
 // Copyright (c) 2007-2009, MOVES Institute, Naval Postgraduate School. All rights reserved. 
 //
@@ -43,7 +43,7 @@ protected:
   unsigned char _numberOfRecordSets; 
 
   /** ^^^This is wrong--the RecordSet class needs more work */
-  std::vector<RecordSet> _recordSets; 
+  std::vector<RecordSpecificationElement> _recordSets; 
 
 
  public:
@@ -76,9 +76,9 @@ protected:
 
     unsigned char getNumberOfRecordSets() const; 
 
-    std::vector<RecordSet>& getRecordSets(); 
-    const std::vector<RecordSet>& getRecordSets() const; 
-    void setRecordSets(const std::vector<RecordSet>&    pX);
+    std::vector<RecordSpecificationElement>& getRecordSets(); 
+    const std::vector<RecordSpecificationElement>& getRecordSets() const; 
+    void setRecordSets(const std::vector<RecordSpecificationElement>&    pX);
 
 
 virtual int getMarshalledSize() const;

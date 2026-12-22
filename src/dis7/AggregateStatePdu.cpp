@@ -123,17 +123,17 @@ void AggregateStatePdu::setDimensions(const Vector3Float &pX)
     _dimensions = pX;
 }
 
-Orientation& AggregateStatePdu::getOrientation() 
+EulerAngles& AggregateStatePdu::getOrientation() 
 {
     return _orientation;
 }
 
-const Orientation& AggregateStatePdu::getOrientation() const
+const EulerAngles& AggregateStatePdu::getOrientation() const
 {
     return _orientation;
 }
 
-void AggregateStatePdu::setOrientation(const Orientation &pX)
+void AggregateStatePdu::setOrientation(const EulerAngles &pX)
 {
     _orientation = pX;
 }

@@ -122,7 +122,6 @@ set(dis7_hdr
   NamedLocationIdentification.h
   ObjectIdentifier.h
   ObjectType.h
-  Orientation.h
   OwnershipStatus.h
   PduContainer.h
   Pdu.h
@@ -137,7 +136,6 @@ set(dis7_hdr
   ReceiverPdu.h
   RecordQueryReliablePdu.h
   RecordQuerySpecification.h
-  RecordSet.h
   RecordSpecificationElement.h
   RecordSpecification.h
   Relationship.h
@@ -312,7 +310,6 @@ set(dis7_src
   NamedLocationIdentification.cpp
   ObjectIdentifier.cpp
   ObjectType.cpp
-  Orientation.cpp
   OwnershipStatus.cpp
   PduContainer.cpp
   Pdu.cpp
@@ -327,7 +324,6 @@ set(dis7_src
   ReceiverPdu.cpp
   RecordQueryReliablePdu.cpp
   RecordQuerySpecification.cpp
-  RecordSet.cpp
   RecordSpecification.cpp
   RecordSpecificationElement.cpp
   Relationship.cpp

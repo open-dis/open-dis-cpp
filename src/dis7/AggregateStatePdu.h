@@ -4,7 +4,7 @@
 #include <dis7/EntityType.h>
 #include <dis7/AggregateMarking.h>
 #include <dis7/Vector3Float.h>
-#include <dis7/Orientation.h>
+#include <dis7/EulerAngles.h>
 #include <dis7/Vector3Double.h>
 #include <dis7/Vector3Float.h>
 #include <dis7/AggregateID.h>
@@ -51,7 +51,7 @@ protected:
   Vector3Float _dimensions; 
 
   /** orientation of the bounding box */
-  Orientation _orientation; 
+  EulerAngles _orientation; 
 
   /** center of mass of the aggregation */
   Vector3Double _centerOfMass; 
@@ -125,9 +125,9 @@ protected:
     const Vector3Float&  getDimensions() const; 
     void setDimensions(const Vector3Float    &pX);
 
-    Orientation& getOrientation(); 
-    const Orientation&  getOrientation() const; 
-    void setOrientation(const Orientation    &pX);
+    EulerAngles& getOrientation(); 
+    const EulerAngles&  getOrientation() const; 
+    void setOrientation(const EulerAngles    &pX);
 
     Vector3Double& getCenterOfMass(); 
     const Vector3Double&  getCenterOfMass() const; 

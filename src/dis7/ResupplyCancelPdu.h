@@ -9,7 +9,7 @@
 
 namespace DIS
 {
-// Section 5.2.5.4. Cancel of resupply by either the receiving or supplying entity. COMPLETE
+// Section 7.4.5. Cancel of resupply by either the receiving or supplying entity. COMPLETE
 
 // Copyright (c) 2007-2009, MOVES Institute, Naval Postgraduate School. All rights reserved. 
 //

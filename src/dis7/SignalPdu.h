@@ -8,7 +8,7 @@
 
 namespace DIS
 {
-  // Section 5.3.8.2. Detailed information about a radio transmitter. This PDU
+  // Section 7.7.3. Detailed information about a radio transmitter. This PDU
   // requires        manually written code to complete. The encodingScheme field
   // can be used in multiple        ways, which requires hand-written code to
   // finish. UNFINISHED
