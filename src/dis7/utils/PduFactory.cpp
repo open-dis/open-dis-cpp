@@ -80,37 +80,37 @@ Pdu * PduFactory::createPdu(const char* data)
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_START_RESUME:
+    case PDU_START_RESUME:
 		pdu = new StartResumePdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_STOP_FREEZE:
+    case PDU_STOP_FREEZE:
 		pdu = new StopFreezePdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_ELECTRONIC_EMMISIONS:
+    case PDU_ELECTRONIC_EMMISIONS:
 		pdu = new ElectromagneticEmissionsPdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_TRANSMITTER:
+    case PDU_TRANSMITTER:
 		pdu = new TransmitterPdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_SIGNAL:
+    case PDU_SIGNAL:
 		pdu = new SignalPdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_RECEIVER:
+    case PDU_RECEIVER:
 		pdu = new ReceiverPdu();
 		pdu->unmarshal(dataStream);
 		break;
 
-        case PDU_TRANSFER_OWNERSHIP:
+    case PDU_TRANSFER_OWNERSHIP:
 		pdu = new TransferOwnershipPdu();
 		pdu->unmarshal(dataStream);
 		break;
