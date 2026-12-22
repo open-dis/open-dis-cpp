@@ -84,7 +84,10 @@ void VariableParameter::operator =(const VariableParameter& rhs)
 
 int VariableParameter::getMarshalledSize() const
 {
-   return 128; 
+    int marshalSize = 0; 
+    marshalSize = marshalSize + 1;  // _recordType
+    marshalSize = marshalSize + 15; // Selected VP length
+   return marshalSize; 
 }
 
 // Copyright (c) 1995-2009 held by the author(s).  All rights reserved.
